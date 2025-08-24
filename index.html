@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnackDelight - Online Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+</script>
+    <!-- Header with Hero Image -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>SnackDelight</h1>
+            <p>Delicious Snacks Delivered to Your Doorstep</p>
+            <!-- <button class="order-btn" onclick="window.location.href='signup.html'">Order Now</button> -->
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section id="menu" class="menu-section">
+            <h2>Our Delicious Menu</h2>
+            <div class="menu-grid">
+                <!-- Burgers -->
+                <div class="menu-category">
+                    <h3>🍔 Burgers</h3>
+                    <ul>
+                        <li>Classic Cheese Burger - ₹180 <button class="item-order-btn" onclick="orderItem('Classic Cheese Burger', 180)">Order Now</button></li>
+                        <li>BBQ Bacon Burger - ₹220 <button class="item-order-btn" onclick="orderItem('BBQ Bacon Burger', 220)">Order Now</button></li>
+                        <li>Veggie Delight Burger - ₹150 <button class="item-order-btn" onclick="orderItem('Veggie Delight Burger', 150)">Order Now</button></li>
+                        <li>Double Patty Supreme - ₹240 <button class="item-order-btn" onclick="orderItem('Double Patty Supreme', 240)">Order Now</button></li>
+                    </ul>
+                </div>
+
+                <!-- Sandwiches -->
+                <div class="menu-category">
+                    <h3>🥪 Sandwiches</h3>
+                    <ul>
+                        <li>Club Sandwich - ₹150 <button class="item-order-btn" onclick="orderItem('Club Sandwich', 150)">Order Now</button></li>
+                        <li>Grilled Cheese - ₹100 <button class="item-order-btn" onclick="orderItem('Grilled Cheese', 100)">Order Now</button></li>
+                        <li>Chicken Mayo Sandwich - ₹170 <button class="item-order-btn" onclick="orderItem('Chicken Mayo Sandwich', 170)">Order Now</button></li>
+                        <li>Veggie Supreme - ₹120 <button class="item-order-btn" onclick="orderItem('Veggie Supreme', 120)">Order Now</button></li>
+                    </ul>
+                </div>
+
+                <!-- Puffs -->
+                <div class="menu-category">
+                    <h3>🥐 Puffs</h3>
+                    <ul>
+                        <li>Chicken Puff - ₹50 <button class="item-order-btn" onclick="orderItem('Chicken Puff', 50)">Order Now</button></li>
+                        <li>Vegetable Puff - ₹40 <button class="item-order-btn" onclick="orderItem('Vegetable Puff', 40)">Order Now</button></li>
+                        <li>Cheese Puff - ₹45 <button class="item-order-btn" onclick="orderItem('Cheese Puff', 45)">Order Now</button></li>
+                        <li>Paneer Puff - ₹50 <button class="item-order-btn" onclick="orderItem('Paneer Puff', 50)">Order Now</button></li>
+                    </ul>
+                </div>
+
+                <!-- Snacks -->
+                <div class="menu-category">
+                    <h3>🍟 Snacks</h3>
+                    <ul>
+                        <li>French Fries - ₹100 <button class="item-order-btn" onclick="orderItem('French Fries', 100)">Order Now</button></li>
+                        <li>Onion Rings - ₹120 <button class="item-order-btn" onclick="orderItem('Onion Rings', 120)">Order Now</button></li>
+                        <li>Mozzarella Sticks - ₹150 <button class="item-order-btn" onclick="orderItem('Mozzarella Sticks', 150)">Order Now</button></li>
+                        <li>Chicken Wings - ₹220 <button class="item-order-btn" onclick="orderItem('Chicken Wings', 220)">Order Now</button></li>
+                    </ul>
+                </div>
+
+                <!-- Beverages -->
+                <div class="menu-category">
+                    <h3>🥤 Beverages</h3>
+                    <ul>
+                        <li>Fresh Lime Soda - ₹75 <button class="item-order-btn" onclick="orderItem('Fresh Lime Soda', 75)">Order Now</button></li>
+                        <li>Iced Tea - ₹65 <button class="item-order-btn" onclick="orderItem('Iced Tea', 65)">Order Now</button></li>
+                        <li>Soft Drinks - ₹55 <button class="item-order-btn" onclick="orderItem('Soft Drinks', 55)">Order Now</button></li>
+                        <li>Fresh Juice - ₹100 <button class="item-order-btn" onclick="orderItem('Fresh Juice', 100)">Order Now</button></li>
+                    </ul>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-category">
+                    <h3>🍰 Desserts</h3>
+                    <ul>
+                        <li>Chocolate Brownie - ₹100 <button class="item-order-btn" onclick="orderItem('Chocolate Brownie', 100)">Order Now</button></li>
+                        <li>Cheesecake Slice - ₹150 <button class="item-order-btn" onclick="orderItem('Cheesecake Slice', 150)">Order Now</button></li>
+                        <li>Ice Cream Sundae - ₹120 <button class="item-order-btn" onclick="orderItem('Ice Cream Sundae', 120)">Order Now</button></li>
+                        <li>Fresh Fruit Salad - ₹90 <button class="item-order-btn" onclick="orderItem('Fresh Fruit Salad', 90)">Order Now</button></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2>About SnackDelight</h2>
+            <p>We specialize in delivering fresh, delicious snacks right to your doorstep. Our kitchen uses only the finest ingredients to ensure every bite is perfect.</p>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <h2>Contact Us</h2>
+            <p>Email: order@snackdelight.com</p>
+            <p>Delivery Hours: 11:00 AM - 10:00 PM Daily</p>
+        </section>
+    </main>
+
+    <!-- Footer Menu -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Menu Items</h4>
+                <ul>
+                    <li>Burgers</li>
+                    <li>Sandwiches</li>
+                    <li>Puffs</li>
+                    <li>French Fries</li>
+                    <li>Chicken Wings</li>
+                    <li>Fresh Juice</li>
+                    <li>Desserts</li>
+                    <li>Soft Drinks</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Instagram</li>
+                    <li>Twitter</li>
+                </ul>
+            </div>
+
+          
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 SnackDelight. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Function to handle order item clicks
+        function orderItem(itemName, price) {
+            // Store the selected item in localStorage to pass to signup page
+            localStorage.setItem('selectedItem', itemName);
+            localStorage.setItem('itemPrice', price);
+            
+            // Redirect to signup page
+            window.location.href = 'signup.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnackDelight - Order Now</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Sign-up Page Specific Styles */
+        .signup-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .signup-header h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .selected-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #f7931e;
+        }
+
+        .selected-item h3 {
+            color: #f7931e;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f7931e;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .required::after {
+            content: " *";
+            color: #e53e3e;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(247, 147, 30, 0.3);
+        }
+
+        .back-btn {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .back-btn:hover {
+            background: #1a202c;
+        }
+
+        .error {
+            color: #e53e3e;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .signup-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .signup-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .signup-container {
+                margin: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sign-up Form -->
+    <main class="main-content">
+        <div class="signup-container">
+            <a href="index.html" class="back-btn">← Back to Menu</a>
+            
+            <div class="signup-header">
+                <h2>Place Your Order</h2>
+                <p>Complete your delivery details to enjoy delicious snacks!</p>
+            </div>
+
+            <div class="selected-item" id="selectedItemDisplay">
+                <h3>Selected Item</h3>
+                <p id="itemName">No item selected</p>
+                <p id="itemPrice" style="font-weight: bold; color: #f7931e;"></p>
+            </div>
+
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label for="fullName" class="required">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    <div class="error" id="nameError">Please enter your full name</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobileNumber" class="required">Mobile Number</label>
+                    <input type="tel" id="mobileNumber" name="mobileNumber" required placeholder="Enter your 10-digit mobile number" pattern="[0-9]{10}">
+                    <div class="error" id="mobileError">Please enter a valid 10-digit mobile number</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address (Optional)</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address">
+                    <div class="error" id="emailError">Please enter a valid email address</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryAddress" class="required">Delivery Address</label>
+                    <textarea id="deliveryAddress" name="deliveryAddress" required placeholder="Enter your complete delivery address including landmark, city, and pincode"></textarea>
+                    <div class="error" id="addressError">Please enter your delivery address</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pincode" class="required">Pincode</label>
+                    <input type="text" id="pincode" name="pincode" required placeholder="Enter your area pincode" pattern="[0-9]{6}">
+                    <div class="error" id="pincodeError">Please enter a valid 6-digit pincode</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod" class="required">Payment Method</label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="cash">Cash on Delivery</option>
+                        <option value="upi">UPI Payment</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="netbanking">Net Banking</option>
+                    </select>
+                    <div class="error" id="paymentError">Please select a payment method</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="orderNotes">Order Notes (Optional)</label>
+                    <textarea id="orderNotes" name="orderNotes" placeholder="Any special instructions for your order..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Confirm Order</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <ul>
+                   
+                    <li>Email: order@snackdelight.com</li>
+                    <li>Delivery: 11AM - 10PM</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Instagram</li>
+                    <li>Twitter</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 SnackDelight. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Display selected item from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectedItem = localStorage.getItem('selectedItem');
+            const itemPrice = localStorage.getItem('itemPrice');
+            
+            if (selectedItem && itemPrice) {
+                document.getElementById('itemName').textContent = selectedItem;
+                document.getElementById('itemPrice').textContent = `₹${itemPrice}`;
+            } else {
+                document.getElementById('selectedItemDisplay').style.display = 'none';
+            }
+
+            // Clear localStorage after displaying
+            localStorage.removeItem('selectedItem');
+            localStorage.removeItem('itemPrice');
+        });
+
+        // Form validation
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // Validate Name
+            const nameInput = document.getElementById('fullName');
+            const nameError = document.getElementById('nameError');
+            if (!nameInput.value.trim()) {
+                nameError.style.display = 'block';
+                isValid = false;
+            } else {
+                nameError.style.display = 'none';
+            }
+
+            // Validate Mobile
+            const mobileInput = document.getElementById('mobileNumber');
+            const mobileError = document.getElementById('mobileError');
+            const mobilePattern = /^[0-9]{10}$/;
+            if (!mobilePattern.test(mobileInput.value)) {
+                mobileError.style.display = 'block';
+                isValid = false;
+            } else {
+                mobileError.style.display = 'none';
+            }
+
+            // Validate Email (if provided)
+            const emailInput = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            if (emailInput.value && !isValidEmail(emailInput.value)) {
+                emailError.style.display = 'block';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+            }
+
+            // Validate Address
+            const addressInput = document.getElementById('deliveryAddress');
+            const addressError = document.getElementById('addressError');
+            if (!addressInput.value.trim()) {
+                addressError.style.display = 'block';
+                isValid = false;
+            } else {
+                addressError.style.display = 'none';
+            }
+
+            // Validate Pincode
+            const pincodeInput = document.getElementById('pincode');
+            const pincodeError = document.getElementById('pincodeError');
+            const pincodePattern = /^[0-9]{6}$/;
+            if (!pincodePattern.test(pincodeInput.value)) {
+                pincodeError.style.display = 'block';
+                isValid = false;
+            } else {
+                pincodeError.style.display = 'none';
+            }
+
+            // Validate Payment Method
+            const paymentInput = document.getElementById('paymentMethod');
+            const paymentError = document.getElementById('paymentError');
+            if (!paymentInput.value) {
+                paymentError.style.display = 'block';
+                isValid = false;
+            } else {
+                paymentError.style.display = 'none';
+            }
+
+            if (isValid) {
+                // Form is valid, show success message
+                alert('🎉 Order placed successfully! Your delicious snacks will be delivered soon. Thank you for choosing SnackDelight!');
+                this.reset();
+            }
+        });
+
+        function isValidEmail(email) {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        // Real-time validation
+        document.querySelectorAll('input, textarea, select').forEach(input => {
+            input.addEventListener('input', function() {
+                const errorElement = document.getElementById(this.id + 'Error');
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+            });
+        });
+
+        // Simple localStorage order submission function
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const orderData = {
+                fullName: document.getElementById('fullName').value,
+                mobileNumber: document.getElementById('mobileNumber').value,
+                email: document.getElementById('email').value || '',
+                deliveryAddress: document.getElementById('deliveryAddress').value,
+                pincode: document.getElementById('pincode').value,
+                paymentMethod: document.getElementById('paymentMethod').value,
+                orderNotes: document.getElementById('orderNotes').value || '',
+                itemName: document.getElementById('itemName').textContent,
+                itemPrice: document.getElementById('itemPrice').textContent,
+                orderDate: new Date().toISOString(),
+                status: 'pending',
+                orderId: Date.now() + Math.random().toString(36).substr(2, 5)
+            };
+
+            // Get existing orders or initialize empty array
+            const existingOrders = JSON.parse(localStorage.getItem('snackdelightOrders') || '[]');
+            
+            // Add new order
+            existingOrders.push(orderData);
+            
+            // Save back to localStorage
+            localStorage.setItem('snackdelightOrders', JSON.stringify(existingOrders));
+            
+            alert('🎉 Order placed successfully! Your delicious snacks will be delivered soon. Thank you for choosing SnackDelight!');
+            document.getElementById('orderForm').reset();
+        }
+    </script>
+</body>
+</html>

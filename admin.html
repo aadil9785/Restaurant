@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnackDelight - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .orders-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .orders-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .no-orders {
+            text-align: center;
+            color: #718096;
+            padding: 2rem;
+            font-style: italic;
+        }
+
+        .back-btn {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .back-btn:hover {
+            background: #1a202c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Panel -->
+    <main class="main-content">
+        <div class="admin-container">
+            <a href="index.html" class="back-btn">← Back to Menu</a>
+            
+            <div class="admin-header">
+                <h2>📊 Order Management</h2>
+                <p>View and manage all customer orders</p>
+            </div>
+
+            <div id="ordersContainer">
+                <div class="no-orders" id="noOrdersMessage">
+                    Loading orders...
+                </div>
+                <table class="orders-table" id="ordersTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Name</th>
+                            <th>Mobile</th>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Address</th>
+                            <th>Pincode</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Order Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Load orders from localStorage
+        function loadOrders() {
+            const existingOrders = JSON.parse(localStorage.getItem('snackdelightOrders') || '[]');
+            const noOrdersMessage = document.getElementById('noOrdersMessage');
+            const ordersTable = document.getElementById('ordersTable');
+            const ordersTableBody = document.getElementById('ordersTableBody');
+            
+            noOrdersMessage.textContent = 'Loading orders...';
+            ordersTable.style.display = 'none';
+            
+            if (existingOrders.length > 0) {
+                ordersTable.style.display = 'table';
+                noOrdersMessage.style.display = 'none';
+                
+                existingOrders.forEach(order => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>${order.orderId}</td>
+                        <td>${order.fullName}</td>
+                        <td>${order.mobileNumber}</td>
+                        <td>${order.itemName}</td>
+                        <td>${order.itemPrice}</td>
+                        <td title="${order.deliveryAddress}">${order.deliveryAddress.substring(0, 20)}...</td>
+                        <td>${order.pincode}</td>
+                        <td>${order.paymentMethod}</td>
+                        <td class="status-${order.status}">${order.status}</td>
+                        <td>${new Date(order.orderDate).toLocaleString()}</td>
+                    `;
+                    
+                    ordersTableBody.appendChild(row);
+                });
+            } else {
+                ordersTable.style.display = 'none';
+                noOrdersMessage.style.display = 'block';
+                noOrdersMessage.textContent = 'No orders found.';
+            }
+        }
+
+        // Load orders when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrders();
+        });
+    </script>
+</body>
+</html>
